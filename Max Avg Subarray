@@ -1,0 +1,35 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+//Maximum Average subarray
+
+int main()
+{
+    int n;
+    cin >> n;
+    vector<int> nums;
+    for(int i=0;i<n;i++)
+    {
+        int x;
+        cin >> x;
+        nums.push_back(x);
+    }
+    int k; int sum=0; 
+    cin >> k;
+    for(int i=0;i<k;i++)
+    {
+      sum+=nums[i];
+    }
+    int maxsum=sum;
+
+    for(int i=k;i<nums.size();i++)
+    {
+        sum=sum+nums[i]-nums[i-k];
+        if(sum>maxsum)
+        {
+            maxsum=sum;
+        }
+    }
+    cout << (double)maxsum/k;
+   return 0;
+}
