@@ -1,0 +1,27 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> nums(n);
+    for (int i = 0; i < n; i++) {
+        cin >> nums[i];
+    }
+
+    unordered_map<int, int> mpp;
+    for (int it : nums) {
+        mpp[it]++;
+    }
+
+    for (auto it : mpp) {
+        if (it.second >= 2) {
+            cout << "true\n";
+            return 0;
+        }
+    }
+
+    cout << "false\n";
+    return 0;
+}
